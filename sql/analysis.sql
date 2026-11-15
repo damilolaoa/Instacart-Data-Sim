@@ -39,4 +39,30 @@ ORDER BY how_many_orders DESC;
 -- Answer: Orders peak on Saturday at 10:00 AM.
 
 -- Initiative: Weekly Reorder Watchlist VIEW
--- To be added.
+CREATE OR REPLACE VIEW weekly_reorder_watchlist AS
+WITH dept_reorders AS (
+  SELECT
+    d.department,
+    COUNT(*) AS total_items,
+    SUM(op.reordered) AS reordered_items,
+    ROUND(100.0 * SUM(op.reordered) / COUNT(*), 1) AS reorder_rate_pct
+  FROM instacart_order_products_train op
+  JOIN instacart_products p ON op.product_id = p.product_id
+  JOIN instacart_departments d ON p.department_id = d.department_id
+  GROUP BY d.department
+),
+overall AS (
+  SELECT ROUND(100.0 * SUM(reordered_items) / SUM(total_items), 1) AS overall_rate
+  FROM dept_reorders
+)
+SELECT
+  d.department,
+  d.reorder_rate_pct,
+  o.overall_rate,
+  d.reorder_rate_pct - o.overall_rate AS diff_from_overall
+FROM dept_reorders d, overall o
+WHERE d.reorder_rate_pct < o.overall_rate
+ORDER BY d.reorder_rate_pct ASC;
+
+SELECT *
+FROM weekly_reorder_watchlist
