@@ -12,9 +12,12 @@ Request: "What are people actually reordering, and when do they order?"
 
 ## Findings
 Q1 Answer: 
-- The department with the highest order is diary eggs with a reorder rate of 67.5%
-- The department with the lowest order is personal care with a reorder rate of 33.7%
+- The department with the highest reorder rate is **dairy eggs** with a reorder rate of 67.5%
+- The department with the lowest reorder rate is **personal care** with a reorder rate of 33.7%
 - If another department had the exact same highest or lowest reorder rate, they'll also be part of the answer.
+
+Q2 Answer: 
+- Orders peak on Saturday at 10:00 AM.
 
 ## How to run it
 1. Download the data from https://www.kaggle.com/datasets/psparks/instacart-market-basket-analysis

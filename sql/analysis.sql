@@ -18,18 +18,25 @@ FROM dept_reorders
 ORDER BY reorder_rate_pct DESC;
 
 -- Answer: 
--- The department with the highest order is diary eggs with a reorder rate of 67.5%
--- The department with the lowest order is personal care with a reorder rate of 33.7%
+-- The department with the highest reorder rate is **dairy eggs** with a reorder rate of 67.5%
+-- The department with the lowest reorder rate is **personal care** with a reorder rate of 33.7%
 -- If another department had the exact same highest or lowest reorder rate, they'll also be part of the answer.
 
 -- Q2: What time of day / day of week do orders peak?
--- SELECT 
---     order_number, 
---     order_hour_of_day,
---     order_dow
---     COUNT(order_number) AS order_ct
--- FROM instacart_orders io
--- ORDER BY order_number
+
+-- By day of week: 0 = Saturday in this dataset
+SELECT order_dow, COUNT(*) AS how_many_orders
+FROM instacart_orders
+GROUP BY order_dow
+ORDER BY order_dow;
+
+-- By hour of day: 0-23
+SELECT order_hour_of_day, COUNT(*) AS how_many_orders
+FROM instacart_orders
+GROUP BY order_hour_of_day
+ORDER BY how_many_orders DESC;
+
+-- Answer: Orders peak on Saturday at 10:00 AM.
 
 -- Initiative: Weekly Reorder Watchlist VIEW
 -- To be added.
